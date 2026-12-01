@@ -14,7 +14,7 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 
 # [1.2.0]
 ## Fixed
-    Derpciation warnings caused by PHP 8.4    
+    Derpciation warnings caused by PHP 8.4
 
 # [1.1.0]
 ## Changed

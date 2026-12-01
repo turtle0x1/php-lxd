@@ -28,7 +28,7 @@ class Profiles extends AbstractEndpoint
         if ($recursion == 0) {
             foreach ($profiles as &$profile) {
                 $profile = str_replace('/' . $this->client->getApiVersion() . $this->getEndpoint(), '', $profile);
-                $profile = str_replace('?project=' . $this->client->getProject(), '', $profile);                
+                $profile = str_replace('?project=' . $this->client->getProject(), '', $profile);
             }
         }
 
