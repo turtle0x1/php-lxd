@@ -4,6 +4,41 @@ All Notable changes to `php-lxd` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) principles.
 
+# [1.4.0]
+## Added
+  IncusOS kernel GET api
+
+# [1.3.0]
+## Added
+  Support for some IncusOS GET/POST API's
+
+# [1.2.0]
+## Fixed
+    Derpciation warnings caused by PHP 8.4
+
+# [1.1.0]
+## Changed
+    Require PHP >= 7.2.5 and support PHP8 in composer.json
+
+## Fixed
+    Setting recursion > 0 was str_replace on array, breaking in PHP8
+
+# [1.0.0]
+
+## Changed
+    Bump to guzzle7
+    Fix spelling mistake in LxdExceptionThrower class name
+
+# [0.26.0]
+
+## Added
+    Method to create volume from file
+
+# [0.25.0]
+
+## Added
+    Token paramater when adding new certificate to LXD
+
 # [0.24.0]
 
 ## Fixed
