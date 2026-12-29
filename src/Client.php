@@ -13,11 +13,10 @@ use Http\Client\Common\Plugin;
 use Http\Client\Common\PluginClient;
 use Http\Client\HttpClient;
 use Http\Discovery\HttpClientDiscovery;
-use Http\Discovery\MessageFactoryDiscovery;
-use Http\Discovery\UriFactoryDiscovery;
-use Http\Message\MessageFactory;
+use Http\Discovery\Psr17FactoryDiscovery;
 use Psr\Cache\CacheItemPoolInterface;
-use \Http\Message\StreamFactory;
+use Psr\Http\Message\RequestFactoryInterface;
+use Psr\Http\Message\StreamFactoryInterface;
 
 class Client
 {
@@ -46,9 +45,14 @@ class Client
     private $pluginClient;
 
     /**
-     * @var MessageFactory
+     * @var RequestFactoryInterface
      */
-    private $messageFactory;
+    private $requestFactory;
+
+    /**
+     * @var StreamFactoryInterface
+     */
+    private $streamFactory;
 
     /**
      * @var Plugin[]
@@ -79,7 +83,8 @@ class Client
         string $projectName = "default"
     ) {
         $this->httpClient     = $httpClient ?: HttpClientDiscovery::find();
-        $this->messageFactory = MessageFactoryDiscovery::find();
+        $this->requestFactory = Psr17FactoryDiscovery::findRequestFactory();
+        $this->streamFactory  = Psr17FactoryDiscovery::findStreamFactory();
         $this->apiVersion     = $apiVersion ?: '1.0';
         $this->url            = $url ?: 'https://127.0.0.1:8443';
         $this->project        = $projectName;
@@ -118,7 +123,7 @@ class Client
         $this->removePlugin(PathPrepend::class);
         $this->removePlugin(PathTrimEnd::class);
 
-        $this->addPlugin(new Plugin\AddHostPlugin(UriFactoryDiscovery::find()->createUri($this->url)));
+        $this->addPlugin(new Plugin\AddHostPlugin(Psr17FactoryDiscovery::findUriFactory()->createUri($this->url)));
         $this->addPlugin(new PathPrepend(sprintf('/%s', $this->getApiVersion())));
         $this->addPlugin(new PathTrimEnd());
     }
@@ -159,7 +164,8 @@ class Client
 
             $this->pluginClient = new HttpMethodsClient(
                 new PluginClient($this->httpClient, $this->plugins),
-                $this->messageFactory
+                $this->requestFactory,
+                $this->streamFactory
             );
         }
         return $this->pluginClient;
@@ -191,7 +197,7 @@ class Client
     public function addCache(CacheItemPoolInterface $cachePool, array $config = [])
     {
         $this->removeCache();
-        $this->addPlugin(new Plugin\CachePlugin($cachePool, new \Http\Message\StreamFactory\GuzzleStreamFactory(), $config));
+        $this->addPlugin(new Plugin\CachePlugin($cachePool, $this->streamFactory, $config));
     }
 
     /**

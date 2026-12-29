@@ -2,8 +2,8 @@
 
 namespace Opensaucesystems\Lxd\HttpClient\Plugin;
 
-use Http\Promise\Promise;
 use Http\Client\Common\Plugin;
+use Http\Promise\Promise;
 use Psr\Http\Message\RequestInterface;
 
 /**
@@ -29,12 +29,12 @@ class PathPrepend implements Plugin
     public function handleRequest(RequestInterface $request, callable $next, callable $first): Promise
     {
         $currentPath = $request->getUri()->getPath();
-        // Incus proxies requests to its OS management API but the path 
+        // Incus proxies requests to its OS management API but the path
         // is like `/os/1.0/X` instead of `/1.0/X` for normal operations
-        if(substr($currentPath, 0, strlen("/os/")) !== "/os/"){
+        if (substr($currentPath, 0, strlen('/os/')) !== '/os/') {
             $uri = $request->getUri()->withPath($this->path . $currentPath);
             $request = $request->withUri($uri);
-        }        
+        }
 
         return $next($request);
     }
