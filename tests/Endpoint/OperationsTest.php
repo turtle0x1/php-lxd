@@ -92,7 +92,7 @@ class OperationsTest extends TestCase
 
         $endpoint->expects($this->once())
             ->method('get')
-            ->with('/operations/c0fc0d0d-a997-462b-842b-f8bd0df82507/wait');
+            ->with('/operations/c0fc0d0d-a997-462b-842b-f8bd0df82507/wait', ['project' => 'default']);
 
         $this->assertEmpty($endpoint->wait('c0fc0d0d-a997-462b-842b-f8bd0df82507'));
     }
@@ -106,7 +106,7 @@ class OperationsTest extends TestCase
 
         $endpoint->expects($this->once())
             ->method('get')
-            ->with('/operations/c0fc0d0d-a997-462b-842b-f8bd0df82507/wait?timeout=30');
+            ->with('/operations/c0fc0d0d-a997-462b-842b-f8bd0df82507/wait', ['project' => 'default', 'timeout' => 30]);
 
         $this->assertEmpty($endpoint->wait('c0fc0d0d-a997-462b-842b-f8bd0df82507', 30));
     }
